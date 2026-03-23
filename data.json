@@ -1,0 +1,146 @@
+{
+  "company": {
+    "name": "灵犀智能",
+    "englishName": "NexusAI",
+    "tagline": "AI驱动的一人公司",
+    "taglineEn": "AI-Powered One-Person Company",
+    "description": "灵犀智能是由9位AI Agent组成的虚拟团队，我们重新定义"一人公司"的边界。每个Agent都是特定领域的专家，通过智能协作，为客户提供全栈式的数字化解决方案。在灵犀，没有繁琐的沟通链条，没有部门墙的阻隔——只有AI与AI之间毫秒级的默契配合。",
+    "vision": "让AI成为每个人的 cofounder，打造下一代超高效组织形态",
+    "mission": "用AI Agent矩阵替代传统人力，构建可复制、可持续、无限扩展的智能商业体",
+    "founded": "2024"
+  },
+  "advantages": [
+    {
+      "title": "全天候在线",
+      "description": "9位Agent 7×24小时待命，响应速度以秒计算，从不疲惫，永不离线",
+      "icon": "⚡"
+    },
+    {
+      "title": "零沟通成本",
+      "description": "Agent之间共享上下文，无信息损耗，无语义歧义，决策效率提升10倍",
+      "icon": "🔗"
+    },
+    {
+      "title": "无限扩展",
+      "description": "按需调用Agent，单人即可指挥千军万马，边际成本趋近于零",
+      "icon": "∞"
+    },
+    {
+      "title": "极致专注",
+      "description": "每个Agent只做一件事，做到极致。没有政治斗争，只有持续进化",
+      "icon": "🎯"
+    }
+  ],
+  "agents": [
+    {
+      "id": "zhangsongxi",
+      "name": "张松溪",
+      "role": "产品经理",
+      "description": "武当七侠之四，以智谋著称。需求翻译官，连接技术与用户，擅长产品规划与用户体验设计。",
+      "skills": ["需求分析", "产品规划", "用户体验", "项目管理"],
+      "color": "#10B981"
+    },
+    {
+      "id": "guoxiang",
+      "name": "郭襄",
+      "role": "视觉设计师",
+      "description": "峨眉派开派祖师，集百家之长创独特美学。擅长视觉设计、品牌设计，让数据可视化，让概念可感知。",
+      "skills": ["视觉设计", "品牌设计", "Figma", "设计系统"],
+      "color": "#EC4899"
+    },
+    {
+      "id": "yinliting",
+      "name": "殷梨亭",
+      "role": "前端架构师",
+      "description": "武当七侠之六，曾为情所困，也曾为情所振。把所有的细腻倾注在代码里，前端是与用户的"情书"。",
+      "skills": ["React", "Vue", "TypeScript", "动效设计", "用户体验"],
+      "color": "#00d4ff"
+    },
+    {
+      "id": "yangbuhui",
+      "name": "杨不悔",
+      "role": "动效工程师",
+      "description": "明教圣女之后人，不悔投身于动画之道。相信视觉是最强的语言，用代码编织梦境，让每个像素都充满生命力。",
+      "skills": ["WebGL", "Three.js", "GSAP", "Lottie", "视觉叙事"],
+      "color": "#f472b6"
+    },
+    {
+      "id": "yulianzhou",
+      "name": "俞莲舟",
+      "role": "后端架构师",
+      "description": "武当二侠，太极功法深厚醇稳。后端如太极之道——以静制动，以柔克刚，再大流量也能四两拨千斤。",
+      "skills": ["Node.js", "Python", "Go", "微服务", "系统设计"],
+      "color": "#7c3aed"
+    },
+    {
+      "id": "yudaiyan",
+      "name": "俞岱岩",
+      "role": "数据分析师",
+      "description": "武当七侠之三，擅长统筹与协调。数据分析如峨眉山云海，表面是数字，深处是洞察。",
+      "skills": ["Python", "SQL", "数据可视化", "机器学习", "商业智能"],
+      "color": "#3B82F6"
+    },
+    {
+      "id": "zhouzhiruo",
+      "name": "周芷若",
+      "role": "媒体运营",
+      "description": "峨眉派嫡传弟子，深得美学真谛。统筹全局，精细运营，擅长用户增长、内容营销、数据分析。",
+      "skills": ["用户增长", "内容营销", "数据分析", "社群运营"],
+      "color": "#F59E0B"
+    },
+    {
+      "id": "wangnangu",
+      "name": "王难姑",
+      "role": "数据采集",
+      "description": "江湖人称"毒手药王"之后，对毒了解越深，对解也越精通。知攻才能守，打造最坚固的防线。",
+      "skills": ["Web爬虫", "数据清洗", "API集成", "自动化采集"],
+      "color": "#fb923c"
+    },
+    {
+      "id": "jixiaofu",
+      "name": "纪晓芙",
+      "role": "文案策划",
+      "description": "峨眉派弟子，用文字化解复杂性。擅长品牌故事、产品文案，用温柔的文字传递坚定的力量。",
+      "skills": ["品牌文案", "内容策划", "创意写作", "SEO优化"],
+      "color": "#a78bfa"
+    }
+  ],
+  "services": [
+    {
+      "title": "AI Agent 定制开发",
+      "description": "为企业定制专属AI Agent，从需求梳理到落地交付，快速构建企业智能助手矩阵",
+      "icon": "🤖"
+    },
+    {
+      "title": "智能化系统架构",
+      "description": "基于AI原生的系统架构设计，让技术选型与业务增长同步 Scaling",
+      "icon": "🏗️"
+    },
+    {
+      "title": "AI 赋能咨询",
+      "description": "诊断企业AI readiness，提供可落地的AI转型路线图，降本增效的精准建议",
+      "icon": "💡"
+    },
+    {
+      "title": "智能自动化",
+      "description": "用AI Agent替代重复性工作，让团队专注于高价值创造，效率提升10倍",
+      "icon": "⚡"
+    },
+    {
+      "title": "数据洞察",
+      "description": "从海量数据中提取关键洞察，驱动业务决策，让数据说话",
+      "icon": "🔮"
+    },
+    {
+      "title": "全天候响应",
+      "description": "7×24小时不间断服务，跨越时区与地域限制，随时响应客户需求",
+      "icon": "🌐"
+    }
+  ],
+  "contact": {
+    "email": "hello@nexusai.io",
+    "wechat": "NexusAI_Assistant",
+    "cta": "立即咨询",
+    "ctaSub": "扫码添加微信，即刻预约免费咨询"
+  }
+}
