@@ -1,1187 +1,627 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>灵犀智能 | AI驱动的一人公司</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #050508;
-      --bg-card: #0e0e14;
-      --bg-card-hover: #16161f;
-      --primary: #00d4ff;
-      --secondary: #7c3aed;
-      --accent: #22d3ee;
-      --accent-warm: #f472b6;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --glow-primary: rgba(0, 212, 255, 0.5);
-      --glow-secondary: rgba(124, 58, 237, 0.4);
-      --border-subtle: rgba(255, 255, 255, 0.06);
-      --gradient-main: linear-gradient(135deg, #00d4ff 0%, #7c3aed 50%, #f472b6 100%);
-      --gradient-dark: linear-gradient(180deg, #050508 0%, #0a0a12 100%);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Noto Sans SC', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Background Effects */
-    .bg-effects {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .grid-bg {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background-image:
-        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      animation: gridMove 30s linear infinite;
-    }
-
-    @keyframes gridMove {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(60px, 60px); }
-    }
-
-    .glow-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.4;
-      animation: orbFloat 20s ease-in-out infinite;
-    }
-
-    .glow-orb:nth-child(2) {
-      width: 500px;
-      height: 500px;
-      background: var(--secondary);
-      top: -200px;
-      right: -100px;
-      animation-delay: -5s;
-    }
-
-    .glow-orb:nth-child(3) {
-      width: 400px;
-      height: 400px;
-      background: var(--primary);
-      bottom: -100px;
-      left: -100px;
-      animation-delay: -10s;
-    }
-
-    @keyframes orbFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(30px, -30px) scale(1.05); }
-      66% { transform: translate(-20px, 20px) scale(0.95); }
-    }
-
-    /* Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.3s ease;
-    }
-
-    nav.scrolled {
-      background: rgba(5, 5, 8, 0.9);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: 1.5rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .logo-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--gradient-main);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.3s ease;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gradient-main);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 5px;
-    }
-
-    .menu-toggle span {
-      width: 25px;
-      height: 2px;
-      background: var(--text-primary);
-      transition: all 0.3s ease;
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid rgba(0, 212, 255, 0.3);
-      border-radius: 50px;
-      font-size: 0.8rem;
-      color: var(--primary);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.2s;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--primary);
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.2); }
-    }
-
-    .hero h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.4s;
-    }
-
-    .hero h1 .highlight {
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1rem, 3vw, 1.5rem);
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin-bottom: 3rem;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.6s;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      opacity: 0;
-      animation: fadeInUp 0.8s ease forwards 0.8s;
-    }
-
-    .btn {
-      padding: 1rem 2rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--gradient-main);
-      color: var(--bg-dark);
-      box-shadow: 0 4px 20px var(--glow-primary);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px var(--glow-primary);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      background: rgba(0, 212, 255, 0.1);
-    }
-
-    .scroll-indicator {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      opacity: 0;
-      animation: fadeIn 1s ease forwards 1.2s;
-    }
-
-    .scroll-indicator .mouse {
-      width: 24px;
-      height: 38px;
-      border: 2px solid var(--text-muted);
-      border-radius: 12px;
-      position: relative;
-    }
-
-    .scroll-indicator .mouse::before {
-      content: '';
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 8px;
-      background: var(--primary);
-      border-radius: 2px;
-      animation: scrollWheel 2s ease-in-out infinite;
-    }
-
-    @keyframes scrollWheel {
-      0% { opacity: 1; transform: translateX(-50%) translateY(0); }
-      100% { opacity: 0; transform: translateX(-50%) translateY(10px); }
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    /* Sections */
-    section {
-      padding: 6rem 5%;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* About Section */
-    .about {
-      background: var(--gradient-dark);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      align-items: center;
-    }
-
-    .about-content h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .about-content p {
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-    }
-
-    .vision-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .vision-box::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--gradient-main);
-    }
-
-    .vision-box h4 {
-      color: var(--primary);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.75rem;
-    }
-
-    .vision-box p {
-      color: var(--text-primary);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .stat-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-4px);
-    }
-
-    .stat-number {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* Advantages Section */
-    .advantages-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .advantage-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .advantage-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--gradient-main);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .advantage-card:hover {
-      border-color: transparent;
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .advantage-card:hover::before {
-      opacity: 0.1;
-    }
-
-    .advantage-icon {
-      font-size: 2.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-    }
-
-    .advantage-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.75rem;
-      position: relative;
-    }
-
-    .advantage-card p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      position: relative;
-    }
-
-    /* Team Section */
-    .team {
-      background: var(--gradient-dark);
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .team-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 2rem;
-      text-align: center;
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .team-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--agent-color, var(--primary));
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .team-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: var(--agent-color, var(--primary));
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px var(--glow-primary);
-    }
-
-    .team-card:hover::before {
-      opacity: 1;
-    }
-
-    .team-avatar {
-      width: 100px;
-      height: 100px;
-      margin: 0 auto 1.5rem;
-      border-radius: 50%;
-      background: var(--agent-color, var(--primary));
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--bg-dark);
-      box-shadow: 0 0 30px var(--glow-primary);
-    }
-
-    .team-avatar::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid var(--agent-color, var(--primary));
-      opacity: 0.5;
-      animation: avatarPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes avatarPulse {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.1); opacity: 0.2; }
-    }
-
-    .team-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .team-role {
-      color: var(--agent-color, var(--primary));
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .team-desc {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .team-skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
-    }
-
-    .skill-tag {
-      padding: 0.3rem 0.8rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Services Section */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 2.5rem;
-      text-align: center;
-      transition: all 0.4s ease;
-      position: relative;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 2px;
-      background: var(--gradient-main);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-8px);
-    }
-
-    .service-card:hover::before {
-      opacity: 1;
-    }
-
-    .service-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      display: block;
-    }
-
-    .service-card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
-    }
-
-    .service-card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    /* Contact Section */
-    .contact {
-      text-align: center;
-      position: relative;
-    }
-
-    .contact-box {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-box::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: conic-gradient(from 0deg, transparent, var(--primary), transparent, var(--secondary), transparent);
-      animation: rotateBg 10s linear infinite;
-      opacity: 0.1;
-    }
-
-    @keyframes rotateBg {
-      100% { transform: rotate(360deg); }
-    }
-
-    .contact-box h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      position: relative;
-    }
-
-    .contact-box p {
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
-      position: relative;
-    }
-
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin-bottom: 2rem;
-      position: relative;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-item span:first-child {
-      font-size: 1.2rem;
-    }
-
-    /* Footer */
-    footer {
-      padding: 2rem 5%;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    /* Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 1024px) {
-      .advantages-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 70%;
-        height: 100vh;
-        background: var(--bg-card);
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-        transition: right 0.3s ease;
-      }
-
-      .nav-links.active {
-        right: 0;
-      }
-
-      .menu-toggle {
-        display: flex;
-        z-index: 1001;
-      }
-
-      .menu-toggle.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-      }
-
-      .menu-toggle.active span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .menu-toggle.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -5px);
-      }
-
-      .advantages-grid,
-      .team-grid,
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-info {
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      section {
-        padding: 4rem 5%;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智元未来 | AI-Powered One-Person Company</title>
+    <style>
+        :root {
+            --primary: #6366F1;
+            --secondary: #8B5CF6;
+            --accent: #00D2FF;
+            --dark: #0A0A1A;
+            --darker: #050510;
+            --light: #F8FAFC;
+            --glass: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景特效 */
+        .bg-effects {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .grid-bg {
+            position: absolute;
+            width: 200%; height: 200%;
+            background-image: 
+                linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(-25%, -25%); }
+            100% { transform: translate(0%, 0%); }
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: var(--primary);
+            top: -100px; right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: var(--secondary);
+            bottom: 20%; left: -50px;
+            animation-delay: -3s;
+        }
+
+        .orb-3 {
+            width: 200px; height: 200px;
+            background: var(--accent);
+            top: 50%; right: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,26,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--light); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* 英雄区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--light) 0%, var(--accent) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass);
+            border-color: var(--accent);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 关于我们 */
+        .section {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.6);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99,102,241,0.1);
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .about-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        /* 团队 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--card-color, var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .team-avatar {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--card-color, var(--primary)), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .team-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card .role {
+            color: var(--card-color, var(--accent));
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 1rem;
+        }
+
+        .team-card .desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* 服务 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding-top: 6rem; }
+            .section { padding: 4rem 5%; }
+        }
+
+        /* 滚动动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
-  <!-- Background Effects -->
-  <div class="bg-effects">
-    <div class="grid-bg"></div>
-    <div class="glow-orb"></div>
-    <div class="glow-orb"></div>
-  </div>
+    <div class="bg-effects">
+        <div class="grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
-  <!-- Navigation -->
-  <nav id="navbar">
-    <a href="#" class="logo">
-      <div class="logo-icon">⚡</div>
-      <span id="company-name">灵犀智能</span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">关于</a></li>
-      <li><a href="#advantages">优势</a></li>
-      <li><a href="#team">团队</a></li>
-      <li><a href="#services">服务</a></li>
-      <li><a href="#contact">联系</a></li>
-    </ul>
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </nav>
+    <nav>
+        <div class="logo">智元未来</div>
+        <ul class="nav-links">
+            <li><a href="#about">关于</a></li>
+            <li><a href="#team">团队</a></li>
+            <li><a href="#services">服务</a></li>
+        </ul>
+    </nav>
 
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-badge">
-      <span>AI-Native Company</span>
-    </div>
-    <h1>
-      <span class="highlight">一人公司</span><br>
-      重新定义
-    </h1>
-    <p class="hero-tagline" id="hero-tagline">
-      9位AI Agent，7×24小时协作<br>
-      打造无限扩展的智能商业体
-    </p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">立即咨询</a>
-      <a href="#team" class="btn btn-secondary">了解团队</a>
-    </div>
-    <div class="scroll-indicator">
-      <div class="mouse"></div>
-      <span>向下滚动</span>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="about" id="about">
-    <div class="section-header reveal">
-      <span class="section-label">About Us</span>
-      <h2 class="section-title">关于灵犀智能</h2>
-      <p class="section-desc">AI驱动的下一代组织形态，让一个人就是一个公司</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-content reveal">
-        <h3>我们是谁</h3>
-        <p id="about-desc">灵犀智能是由9位AI Agent组成的虚拟团队，我们重新定义"一人公司"的边界。每个Agent都是特定领域的专家，通过智能协作，为客户提供全栈式的数字化解决方案。</p>
-
-        <div class="vision-box">
-          <h4>愿景</h4>
-          <p id="vision-text">让AI成为每个人的 cofounder，打造下一代超高效组织形态</p>
+    <section class="hero">
+        <div class="hero-badge">AI-Powered Organization</div>
+        <h1>
+            未来已来<br>
+            <span>让AI为你工作</span>
+        </h1>
+        <p id="hero-desc">智元未来是一家AI驱动的创新型一人公司。由9位AI Agent组成的精英团队，为客户提供全栈式数字化服务。</p>
+        <div class="hero-buttons">
+            <a href="#team" class="btn btn-primary">探索团队</a>
+            <a href="#about" class="btn btn-secondary">了解更多</a>
         </div>
-      </div>
-      <div class="about-stats reveal">
-        <div class="stat-card">
-          <div class="stat-number">9</div>
-          <div class="stat-label">AI Agent</div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="section-header reveal">
+            <h2>关于智元未来</h2>
+            <p>重新定义工作方式，用AI突破人力边界</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">7×24</div>
-          <div class="stat-label">在线时间</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">0</div>
-          <div class="stat-label">沟通损耗</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Advantages Section -->
-  <section class="advantages" id="advantages">
-    <div class="section-header reveal">
-      <span class="section-label">Why Us</span>
-      <h2 class="section-title">核心优势</h2>
-      <p class="section-desc">传统公司需要几个月，我们只需要几秒钟</p>
-    </div>
-    <div class="advantages-grid" id="advantages-grid">
-      <!-- Populated by JS -->
-    </div>
-  </section>
-
-  <!-- Team Section -->
-  <section class="team" id="team">
-    <div class="section-header reveal">
-      <span class="section-label">Our Team</span>
-      <h2 class="section-title">AI Agent 团队</h2>
-      <p class="section-desc">9位虚拟成员，每位都是领域专家</p>
-    </div>
-    <div class="team-grid" id="team-grid">
-      <!-- Populated by JS -->
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section class="services" id="services">
-    <div class="section-header reveal">
-      <span class="section-label">Services</span>
-      <h2 class="section-title">业务场景</h2>
-      <p class="section-desc">用AI能力重塑你的商业模式</p>
-    </div>
-    <div class="services-grid" id="services-grid">
-      <!-- Populated by JS -->
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section class="contact" id="contact">
-    <div class="section-header reveal">
-      <span class="section-label">Contact</span>
-      <h2 class="section-title">开启AI之旅</h2>
-    </div>
-    <div class="contact-box reveal">
-      <h2>准备好变革了吗？</h2>
-      <p id="cta-text">扫码添加微信，即刻预约免费咨询</p>
-      <div class="contact-info">
-        <div class="contact-item">
-          <span>📧</span>
-          <span id="contact-email">hello@nexusai.io</span>
-        </div>
-        <div class="contact-item">
-          <span>💬</span>
-          <span id="contact-wechat">NexusAI_Assistant</span>
-        </div>
-      </div>
-      <a href="mailto:hello@nexusai.io" class="btn btn-primary" id="cta-button">立即咨询</a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2024 <span id="footer-company">灵犀智能</span> · Made with ⚡ by AI Agents</p>
-  </footer>
-
-  <script>
-    // Load data from JSON
-    let siteData = {};
-
-    async function loadData() {
-      try {
-        const response = await fetch('data.json');
-        siteData = await response.json();
-        renderContent();
-      } catch (error) {
-        console.error('Failed to load data:', error);
-        // Fallback data
-        renderFallback();
-      }
-    }
-
-    function renderFallback() {
-      // Fallback data if JSON fails to load
-      siteData = {
-        company: {
-          name: "灵犀智能",
-          tagline: "AI驱动的一人公司",
-          description: "灵犀智能是由9位AI Agent组成的虚拟团队，我们重新定义'一人公司'的边界。",
-          vision: "让AI成为每个人的 cofounder"
-        },
-        advantages: [
-          { title: "全天候在线", description: "9位Agent 7×24小时待命", icon: "⚡" },
-          { title: "零沟通成本", description: "Agent之间共享上下文", icon: "🔗" },
-          { title: "无限扩展", description: "按需调用Agent", icon: "∞" },
-          { title: "极致专注", description: "每个Agent只做一件事", icon: "🎯" }
-        ],
-        agents: [],
-        services: [],
-        contact: {
-          email: "hello@nexusai.io",
-          wechat: "NexusAI_Assistant",
-          cta: "立即咨询",
-          ctaSub: "扫码添加微信"
-        }
-      };
-      renderContent();
-    }
-
-    function renderContent() {
-      // Company info
-      document.getElementById('company-name').textContent = siteData.company.name;
-      document.getElementById('footer-company').textContent = siteData.company.name;
-      document.getElementById('hero-tagline').innerHTML = `${siteData.company.tagline}<br>打造无限扩展的智能商业体`;
-      document.getElementById('about-desc').textContent = siteData.company.description;
-      document.getElementById('vision-text').textContent = siteData.company.vision;
-      document.getElementById('contact-email').textContent = siteData.contact.email;
-      document.getElementById('contact-wechat').textContent = siteData.contact.wechat;
-      document.getElementById('cta-text').textContent = siteData.contact.ctaSub;
-      document.getElementById('cta-button').textContent = siteData.contact.cta;
-
-      // Advantages
-      const advantagesGrid = document.getElementById('advantages-grid');
-      advantagesGrid.innerHTML = '';
-      siteData.advantages.forEach(item => {
-        advantagesGrid.innerHTML += `
-          <div class="advantage-card reveal">
-            <span class="advantage-icon">${item.icon}</span>
-            <h3>${item.title}</h3>
-            <p>${item.description}</p>
-          </div>
-        `;
-      });
-
-      // Team
-      const teamGrid = document.getElementById('team-grid');
-      teamGrid.innerHTML = '';
-      siteData.agents.forEach(agent => {
-        teamGrid.innerHTML += `
-          <div class="team-card reveal" style="--agent-color: ${agent.color}">
-            <div class="team-avatar" style="--agent-color: ${agent.color}">${agent.name.charAt(0)}</div>
-            <h3>${agent.name}</h3>
-            <div class="team-role">${agent.role}</div>
-            <p class="team-desc">${agent.description}</p>
-            <div class="team-skills">
-              ${agent.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <h3>🎯 愿景</h3>
+                <p id="vision">让每个人都能拥有属于自己的AI梦工厂</p>
             </div>
-          </div>
-        `;
-      });
+            <div class="about-card reveal">
+                <h3>🚀 使命</h3>
+                <p id="mission">用AI技术重塑工作方式，让创意与效率无限延伸</p>
+            </div>
+            <div class="about-card reveal">
+                <h3>⚡ 理念</h3>
+                <p>突破传统雇佣关系，以算法定义效率，用智能创造价值。9位AI Agent如同一个交响乐团，各司其职，协同高效。</p>
+            </div>
+        </div>
+    </section>
 
-      // Services
-      const servicesGrid = document.getElementById('services-grid');
-      servicesGrid.innerHTML = '';
-      siteData.services.forEach(service => {
-        servicesGrid.innerHTML += `
-          <div class="service-card reveal">
-            <span class="service-icon">${service.icon}</span>
-            <h3>${service.title}</h3>
-            <p>${service.description}</p>
-          </div>
-        `;
-      });
+    <section id="team" class="section">
+        <div class="section-header reveal">
+            <h2>核心团队</h2>
+            <p>9位AI Agent，1个目标：为你创造价值</p>
+        </div>
+        <div class="team-grid" id="team-grid">
+            <!-- 由JS动态渲染 -->
+        </div>
+    </section>
 
-      // Re-initialize reveal after content load
-      setTimeout(initReveal, 100);
-    }
+    <section id="services" class="section">
+        <div class="section-header reveal">
+            <h2>服务领域</h2>
+            <p>全栈式AI解决方案</p>
+        </div>
+        <div class="services-grid" id="services-grid">
+            <!-- 由JS动态渲染 -->
+        </div>
+    </section>
 
-    // Mobile menu
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
+    <footer>
+        <p>© 2026 智元未来 AI-Powered One-Person Company. All rights reserved.</p>
+    </footer>
 
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
+    <script>
+        // 加载数据
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                renderContent(data);
+            } catch (e) {
+                console.log('使用内联数据', e);
+                const data = getInlineData();
+                renderContent(data);
+            }
+        }
 
-    // Close menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        navLinks.classList.remove('active');
-      });
-    });
+        function getInlineData() {
+            return {
+                company: {
+                    name: "智元未来",
+                    tagline: "AI-Powered One-Person Company",
+                    description: "智元未来是一家基于AI驱动的创新型一人公司。我们重新定义工作方式，由9位AI Agent组成的精英团队，为客户提供全栈式数字化服务。突破人力边界，以算法定义效率，用智能创造价值。",
+                    vision: "让每个人都能拥有属于自己的AI梦工厂",
+                    mission: "用AI技术重塑工作方式，让创意与效率无限延伸"
+                },
+                team: [
+                    { id: "zhangsongxi", name: "张松溪", title: "产品专家", tag: "智囊", description: "武当七侠之四，谋定而后动。负责产品规划、需求分析、版本迭代，平衡商业价值与用户体验。", color: "#6366F1" },
+                    { id: "yulianzhou", name: "俞莲舟", title: "技术总监", tag: "架构师", description: "武当二侠，太极功法深厚。负责后端架构、技术难点攻关，确保系统稳定高效运行。", color: "#8B5CF6" },
+                    { id: "yudaiyan", name: "俞岱岩", title: "数据分析师", tag: "洞察者", description: "武当三侠，冷静理性。用数据驱动决策，构建用户画像与增长模型。", color: "#EC4899" },
+                    { id: "guoxiang", name: "郭襄", title: "视觉设计师", tag: "筑梦师", description: "郭靖黄蓉之女，冰雪聪明。负责UI/UX设计、视觉体系构建、品牌形象打造。", color: "#F59E0B" },
+                    { id: "yinliting", name: "殷梨亭", title: "前端工程师", tag: "织梦者", description: "武当七侠之一，剑法飘逸。负责前端开发、交互实现、响应式页面构建。", color: "#10B981" },
+                    { id: "yangbuhui", name: "杨不悔", title: "动效设计师", tag: "时空舞者", description: "杨逍之女，活泼灵动。负责动画制作、视频剪辑、视觉特效设计。", color: "#F472B6" },
+                    { id: "zhouzhiruo", name: "周芷若", title: "运营总监", tag: "织网者", description: "峨眉派掌门，峨眉剑意凌厉。负责内容运营、推广策略、社交媒体运营。", color: "#3B82F6" },
+                    { id: "wangnangu", name: "王难姑", title: "数据工程师", tag: "探路人", description: "毒仙传人，另辟蹊径。负责数据采集、爬虫开发、信息收集与整理。", color: "#EF4444" },
+                    { id: "jixiaofu", name: "纪晓芙", title: "文案策划", tag: "灵魂写手", description: "峨眉弟子，外刚内柔。负责文案撰写、内容策划、品牌故事讲述。", color: "#14B8A6" }
+                ],
+                services: [
+                    { title: "AI产品规划", description: "智能需求分析、产品路线图规划", icon: "🤖" },
+                    { title: "全栈开发", description: "前端+后端+AI能力集成", icon: "💻" },
+                    { title: "数据智能", description: "用户洞察、增长分析、决策支持", icon: "📊" },
+                    { title: "品牌营销", description: "内容创作、视觉设计、增长黑客", icon: "📣" }
+                ]
+            };
+        }
 
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-      const navbar = document.getElementById('navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
+        function renderContent(data) {
+            // 公司介绍
+            document.getElementById('hero-desc').textContent = data.company.description;
+            document.getElementById('vision').textContent = data.company.vision;
+            document.getElementById('mission').textContent = data.company.mission;
 
-    // Scroll reveal animation
-    function initReveal() {
-      const revealElements = document.querySelectorAll('.reveal');
+            // 团队成员
+            const teamGrid = document.getElementById('team-grid');
+            teamGrid.innerHTML = data.team.map(member => `
+                <div class="team-card reveal" style="--card-color: ${member.color}">
+                    <div class="team-avatar">${member.name[0]}</div>
+                    <h4>${member.name}</h4>
+                    <div class="role">${member.title}</div>
+                    <span class="tag">${member.tag}</span>
+                    <p class="desc">${member.description}</p>
+                </div>
+            `).join('');
 
-      const revealOnScroll = () => {
-        revealElements.forEach(el => {
-          const elementTop = el.getBoundingClientRect().top;
-          const windowHeight = window.innerHeight;
+            // 服务
+            const servicesGrid = document.getElementById('services-grid');
+            servicesGrid.innerHTML = data.services.map(service => `
+                <div class="service-card reveal">
+                    <div class="service-icon">${service.icon}</div>
+                    <h4>${service.title}</h4>
+                    <p>${service.description}</p>
+                </div>
+            `).join('');
 
-          if (elementTop < windowHeight - 100) {
-            el.classList.add('active');
-          }
-        });
-      };
+            // 触发动画
+            initScrollAnimation();
+        }
 
-      window.addEventListener('scroll', revealOnScroll);
-      window.addEventListener('load', revealOnScroll);
-      revealOnScroll();
-    }
+        // 滚动动画
+        function initScrollAnimation() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
 
-    // Initialize
-    initReveal();
-    loadData();
-  </script>
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // 初始化
+        loadData();
+    </script>
 </body>
 </html>
